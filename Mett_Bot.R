@@ -22,7 +22,7 @@ current_time <- function() {
 }
 
 jetzt <- current_time()
-heute <- as.Date(jetzt)
+heute <- as.Date(jetzt, tz = "Europe/Berlin")
 
 # --------------------------------------------------
 # Logging-Funktion (sicher)
@@ -655,7 +655,7 @@ baue_reminder_text <- function(spiel, reminder_typ) {
 for (i in seq_len(nrow(relevant))) {
   spiel <- relevant[i, ]
   jetzt <- current_time()
-  heute <- as.Date(jetzt)
+  heute <- as.Date(jetzt, tz = "Europe/Berlin")
   
   spiel_id <- spiel$spiel_id
   
